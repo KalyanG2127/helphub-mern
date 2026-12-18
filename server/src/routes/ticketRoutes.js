@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import { listTickets, createTicket, getTicket, updateTicket, deleteTicket, addComment, dashboardStats, listAgents, exportTickets, bulkUpdateTickets, rateTicket } from '../controllers/ticketController.js';
+import { protect, allowRoles } from '../middleware/auth.js';
+import attachmentRoutes from './attachmentRoutes.js';
+const router = Router();
+router.use(protect);
+router.get('/dashboard/stats', dashboardStats);
+router.get('/agents', allowRoles('agent','admin'), listAgents);
+router.get('/export.csv', allowRoles('agent','admin'), exportTickets);
+router.post('/bulk', allowRoles('agent','admin'), bulkUpdateTickets);
+router.route('/').get(listTickets).post(createTicket);
+router.route('/:id').get(getTicket).patch(updateTicket).delete(deleteTicket);
+router.post('/:id/comments', addComment);
+router.post('/:id/rating', rateTicket);
+router.use('/:id/attachments', attachmentRoutes);
+export default router;
