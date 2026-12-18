@@ -146,8 +146,3 @@ See `server/.env.example`. `JWT_SECRET` must be replaced with a long random valu
 - Dashboard charts are intentionally lightweight summary cards.
 - Automated integration tests require a running test MongoDB URI (`TEST_MONGODB_URI`).
 
-## Code0 AI development log
-Code0 usage has **not yet been recorded** for this development session. Do not present suggested prompts or Copilot work as Code0 activity. Before submission, use the required Code0 VS Code extension and replace this note with 3–5 actual activities. For each, include the prompt, what Code0 suggested, what you independently verified, and the outcome.
-
-## Demo
-Add screenshots or a short screen recording of the running application to `docs/` before submitting. Use demo accounts and remove personal data and secrets.
